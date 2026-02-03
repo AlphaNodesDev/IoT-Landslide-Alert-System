@@ -1,0 +1,100 @@
+<?xml version='1.0' encoding='utf-8'?>
+<widget id="com.landslide.detection" version="1.0.0"
+    xmlns="http://www.w3.org/ns/widgets"
+    xmlns:cdv="http://cordova.apache.org/ns/1.0">
+
+    <name>LandSlide Detection</name>
+    <description>Real-time Landslide Detection and Early Warning System</description>
+    <author email="alpha@sci-fi.com" href="https://sci-fy.com">SciFy Tech</author>
+
+    <content src="index.html" />
+
+    <!-- General Preferences -->
+    <preference name="DisallowOverscroll" value="true" />
+    <preference name="Orientation" value="portrait" />
+    <preference name="StatusBarOverlaysWebView" value="false" />
+    <preference name="StatusBarBackgroundColor" value="#0a0f1a" />
+    <preference name="StatusBarStyle" value="lightcontent" />
+    <preference name="BackgroundColor" value="#0a0f1a" />
+
+    <!-- Android 12+ New Native Splash -->
+    <preference name="AndroidWindowSplashScreenAnimatedIcon" value="res/splash/splash.png" />
+    <preference name="AndroidWindowSplashScreenBackground" value="#0a0f1a" />
+    <preference name="AndroidWindowSplashScreenAnimationDuration" value="0" />
+
+    <!-- Cordova SplashScreen Plugin Controls -->
+    <preference name="SplashScreen" value="screen" />
+    <preference name="AutoHideSplashScreen" value="true" />
+    <preference name="FadeSplashScreen" value="true" />
+    <preference name="ShowSplashScreenSpinner" value="false" />
+    <preference name="SplashMaintainAspectRatio" value="true" />
+    <preference name="SplashScreenDelay" value="2000" />
+
+    <!-- Android Platform -->
+    <platform name="android">
+        <icon src="www/icon.png" />
+        <splash src="www/splash.png" />
+        
+        <preference name="AndroidWindowSplashScreenAnimatedIcon" value="www/splash.png" />
+        <preference name="AndroidWindowSplashScreenBackground" value="#0a0f1a" />
+        <preference name="AndroidWindowSplashScreenAnimationDuration" value="0" />
+        
+        <!-- Keep alive in background -->
+        <preference name="KeepRunning" value="true" />
+        
+        <!-- Permissions for background and notifications -->
+        <config-file parent="/manifest" target="AndroidManifest.xml">
+            <uses-permission android:name="android.permission.INTERNET" />
+            <uses-permission android:name="android.permission.WAKE_LOCK" />
+            <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+            <uses-permission android:name="android.permission.VIBRATE" />
+            <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+            <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+            <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+            <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+        </config-file>
+        
+        <!-- Resource files -->
+        <resource-file src="www/alarm.mp3" target="res/raw/alarm.mp3" />
+    </platform>
+
+    <!-- iOS Platform -->
+    <platform name="ios">
+        <icon src="www/icon.png" />
+        <splash src="www/splash.png" />
+        
+        <preference name="BackupWebStorage" value="local" />
+        
+        <!-- Background modes for iOS -->
+        <config-file parent="UIBackgroundModes" target="*-Info.plist">
+            <array>
+                <string>audio</string>
+                <string>fetch</string>
+                <string>remote-notification</string>
+            </array>
+        </config-file>
+    </platform>
+
+    <!-- Allowed URLs -->
+    <allow-intent href="http://*/*" />
+    <allow-intent href="https://*/*" />
+    <allow-navigation href="*" />
+    <access origin="*" />
+    
+    <!-- Allow Firebase URLs -->
+    <allow-navigation href="https://*.firebaseio.com/*" />
+    <allow-navigation href="https://*.firebasedatabase.app/*" />
+    <allow-navigation href="https://*.googleapis.com/*" />
+
+    <!-- Plugins (add these via cordova plugin add) -->
+    <!-- 
+    Required plugins:
+    cordova plugin add cordova-plugin-background-mode
+    cordova plugin add cordova-plugin-local-notification
+    cordova plugin add cordova-plugin-media
+    cordova plugin add cordova-plugin-file
+    cordova plugin add cordova-plugin-statusbar
+    cordova plugin add cordova-plugin-splashscreen
+    -->
+
+</widget>

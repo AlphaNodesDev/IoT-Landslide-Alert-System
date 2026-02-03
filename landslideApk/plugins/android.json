@@ -1,0 +1,37 @@
+{
+  "prepare_queue": {
+    "installed": [],
+    "uninstalled": []
+  },
+  "config_munge": {
+    "files": {}
+  },
+  "installed_plugins": {
+    "cordova-plugin-local-notification": {
+      "ANDROIDX_CORE_VERSION": "1.12.0",
+      "PACKAGE_NAME": "com.landslide.detection"
+    },
+    "cordova-plugin-background-mode": {
+      "PACKAGE_NAME": "com.landslide.detection"
+    },
+    "cordova-plugin-splashscreen": {
+      "PACKAGE_NAME": "com.landslide.detection"
+    },
+    "cordova-plugin-media": {
+      "ANDROIDX_WEBKIT_VERSION": "1.4.0",
+      "PACKAGE_NAME": "com.landslide.detection"
+    },
+    "cordova-plugin-statusbar": {
+      "PACKAGE_NAME": "com.landslide.detection"
+    }
+  },
+  "dependent_plugins": {
+    "cordova-plugin-device": {
+      "PACKAGE_NAME": "com.landslide.detection"
+    },
+    "cordova-plugin-file": {
+      "ANDROIDX_WEBKIT_VERSION": "1.4.0",
+      "PACKAGE_NAME": "com.landslide.detection"
+    }
+  }
+}
